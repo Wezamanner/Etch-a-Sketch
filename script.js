@@ -32,8 +32,15 @@ for(let i=0;i<size * size;i++){
         newDiv.style.height = `${squareSize}px`;
         //the hoover feature is worked here by using event listner to listen to a maouse entering so that the background color changes to black
        newDiv.addEventListener(`mouseenter`,()=>{
-           newDiv.style.backgroundColor=`black`;
+           newDiv.style.backgroundColor=getRandomcolor();
         })
         parentDiv.appendChild(newDiv);
     }
 })
+
+function getRandomcolor(){
+    let r = Math.floor(Math.random()*256);
+    let g = Math.floor(Math.random()*256);
+    let b = Math.floor(Math.random()*256);
+    return `rgb(${r},${g},${b})`;
+}
